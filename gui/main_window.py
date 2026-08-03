@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
 
 # Import pages
 from gui.dashboard import DashboardPage
+from gui.scan_page import ScanPage
 
 
 class MainWindow(QMainWindow):
@@ -95,9 +96,11 @@ class MainWindow(QMainWindow):
         # Dashboard
         self.stack.addWidget(DashboardPage())
 
+        # New Scan
+        self.stack.addWidget(ScanPage())
+
         # Temporary placeholder pages
         placeholders = [
-            "New Scan",
             "Results",
             "History",
             "Reports",
