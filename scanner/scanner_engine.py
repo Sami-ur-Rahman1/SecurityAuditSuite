@@ -8,13 +8,15 @@ from urllib.parse import urlparse
 
 import requests
 
+from scanner.security_headers import SecurityHeaderAnalyzer
+
 
 class ScannerEngine:
     """
     Coordinates passive security checks.
 
-    The engine currently performs a basic HTTP request and
-    returns structured scan information.
+    The engine currently performs an HTTP request and
+    analyzes security-related response headers.
     """
 
     def __init__(self, url: str, profile: str = "Standard Scan"):
@@ -40,6 +42,20 @@ class ScannerEngine:
             },
         )
 
+        # ---------------------------------------------
+        # Security Header Analysis
+        # ---------------------------------------------
+
+        header_analyzer = SecurityHeaderAnalyzer()
+
+        findings = header_analyzer.analyze(
+            dict(response.headers)
+        )
+
+        # ---------------------------------------------
+        # Scan Result
+        # ---------------------------------------------
+
         return {
             "target": self.url,
             "final_url": response.url,
@@ -47,9 +63,10 @@ class ScannerEngine:
             "status_code": response.status_code,
             "headers": dict(response.headers),
             "content_type": response.headers.get(
-                "Content-Type", ""
+                "Content-Type",
+                ""
             ),
-            "findings": [],
+            "findings": findings,
         }
 
     def _validate_url(self):
