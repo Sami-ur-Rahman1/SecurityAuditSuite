@@ -53,6 +53,15 @@ class ScannerEngine:
         )
 
         # ---------------------------------------------
+        # Convert Finding objects to dictionaries
+        # ---------------------------------------------
+
+        finding_data = [
+            finding.to_dict()
+            for finding in findings
+        ]
+
+        # ---------------------------------------------
         # Scan Result
         # ---------------------------------------------
 
@@ -66,7 +75,7 @@ class ScannerEngine:
                 "Content-Type",
                 ""
             ),
-            "findings": findings,
+            "findings": finding_data,
         }
 
     def _validate_url(self):

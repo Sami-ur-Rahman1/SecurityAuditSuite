@@ -4,6 +4,8 @@ Security header analysis.
 Performs passive checks against HTTP response headers.
 """
 
+from models.finding import Finding
+
 
 class SecurityHeaderAnalyzer:
     """Analyze HTTP response security headers."""
@@ -80,7 +82,7 @@ class SecurityHeaderAnalyzer:
         },
     }
 
-    def analyze(self, headers: dict) -> list:
+    def analyze(self, headers: dict) -> list[Finding]:
         """
         Analyze HTTP response headers.
 
@@ -88,7 +90,7 @@ class SecurityHeaderAnalyzer:
             headers: HTTP response headers.
 
         Returns:
-            list: Security findings.
+            list[Finding]: Security findings.
         """
 
         findings = []
@@ -102,19 +104,17 @@ class SecurityHeaderAnalyzer:
 
             if header_name.lower() not in normalized_headers:
 
-                finding = {
-                    "title": (
-                        f"Missing {header_name}"
-                    ),
-                    "severity": details["severity"],
-                    "category": details["category"],
-                    "description": details["description"],
-                    "recommendation": details["recommendation"],
-                    "evidence": (
+                finding = Finding(
+                    title=f"Missing {header_name}",
+                    severity=details["severity"],
+                    category=details["category"],
+                    description=details["description"],
+                    recommendation=details["recommendation"],
+                    evidence=(
                         f"{header_name} was not present "
                         "in the HTTP response."
                     ),
-                }
+                )
 
                 findings.append(finding)
 
