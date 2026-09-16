@@ -307,25 +307,15 @@ class ScanPage(QWidget):
 
         self.log.append("")
 
-        self.log.append(
-            "----- Scan Results -----"
-        )
+        self.log.append("----- Scan Results -----")
 
-        self.log.append(
-            f"Final URL: {result['final_url']}"
-        )
+        self.log.append(f"Final URL: {result.final_url}")
 
-        self.log.append(
-            f"HTTP Status: {result['status_code']}"
-        )
+        self.log.append(f"HTTP Status: {result.status_code}")
 
-        self.log.append(
-            f"Content Type: {result['content_type']}"
-        )
-
-        self.log.append(
-            f"Findings: {len(result['findings'])}"
-        )
+        self.log.append(f"Content Type: {result.content_type}")
+        
+        self.log.append(f"Findings: {len(result.findings)}")
 
     def handle_error(self, message):
         """Handle scan errors."""

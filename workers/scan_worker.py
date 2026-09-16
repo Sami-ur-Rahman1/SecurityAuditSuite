@@ -13,7 +13,7 @@ class ScanWorker(QObject):
     progress = Signal(int)
     status = Signal(str)
     log = Signal(str)
-    result = Signal(dict)
+    result = Signal(object)
     error = Signal(str)
     finished = Signal()
 
@@ -39,6 +39,7 @@ class ScanWorker(QObject):
                 return
 
             self.status.emit("Connecting to target...")
+            self.log.emit("Connecting to target...")
             self.log.emit("Sending HTTP request...")
             self.progress.emit(30)
 
@@ -54,15 +55,18 @@ class ScanWorker(QObject):
 
             self.progress.emit(80)
             self.status.emit("Processing results...")
+
             self.log.emit(
-                f"HTTP status: {result['status_code']}"
+                f"HTTP status: {result.status_code}"
             )
 
             self.result.emit(result)
 
             self.progress.emit(100)
             self.status.emit("Assessment completed.")
-            self.log.emit("Assessment completed successfully.")
+            self.log.emit(
+                "Assessment completed successfully."
+            )
 
         except Exception as exc:
             self.error.emit(str(exc))
