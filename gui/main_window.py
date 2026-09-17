@@ -2,6 +2,8 @@
 Main application window.
 """
 
+from unittest import result
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QListWidget,
@@ -19,6 +21,7 @@ from PySide6.QtWidgets import (
 # Import pages
 from gui.dashboard import DashboardPage
 from gui.scan_page import ScanPage
+from gui.results_page import ResultsPage
 
 
 class MainWindow(QMainWindow):
@@ -36,6 +39,13 @@ class MainWindow(QMainWindow):
         self.create_toolbar()
         self.create_statusbar()
         self.create_ui()
+
+    def show_scan_results(self, result):
+        """Display scan results on the Results page."""
+
+        self.results_page.display_result(result)
+        self.stack.setCurrentWidget(self.results_page)
+        self.sidebar.setCurrentRow(2)
 
     def create_menu(self):
         """Create the application menu."""
@@ -93,15 +103,17 @@ class MainWindow(QMainWindow):
         # -----------------------------
         self.stack = QStackedWidget()
 
-        # Dashboard
-        self.stack.addWidget(DashboardPage())
+        self.dashboard_page = DashboardPage()
+        self.scan_page = ScanPage()
+        self.results_page = ResultsPage()
 
-        # New Scan
-        self.stack.addWidget(ScanPage())
+        self.stack.addWidget(self.dashboard_page)
+        self.stack.addWidget(self.scan_page)
+        self.stack.addWidget(self.results_page)
+        self.scan_page.result_ready.connect(self.show_scan_results)
 
         # Temporary placeholder pages
         placeholders = [
-            "Results",
             "History",
             "Reports",
             "Settings",

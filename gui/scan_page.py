@@ -2,7 +2,7 @@
 Scan Page
 """
 
-from PySide6.QtCore import QThread
+from PySide6.QtCore import QThread, Signal
 from PySide6.QtWidgets import (
     QWidget,
     QLabel,
@@ -23,6 +23,8 @@ from workers.scan_worker import ScanWorker
 
 class ScanPage(QWidget):
     """Main page for creating a new security assessment."""
+
+    result_ready = Signal(object)
 
     def __init__(self):
         super().__init__()
@@ -316,6 +318,8 @@ class ScanPage(QWidget):
         self.log.append(f"Content Type: {result.content_type}")
         
         self.log.append(f"Findings: {len(result.findings)}")
+
+        self.result_ready.emit(result)
 
     def handle_error(self, message):
         """Handle scan errors."""
