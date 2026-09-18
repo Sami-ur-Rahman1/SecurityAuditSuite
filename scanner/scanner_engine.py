@@ -1,3 +1,6 @@
+from urllib import response
+
+from scanner.cookies import CookieAnalyzer
 """
 Core scanner engine.
 
@@ -34,13 +37,16 @@ class ScannerEngine:
 
         self._validate_url()
 
-        response = requests.get(
+        session = requests.Session()
+
+        session.headers.update({
+            "User-Agent": "SecurityAuditSuite/1.0"
+        })
+
+        response = session.get(
             self.url,
             timeout=15,
             allow_redirects=True,
-            headers={
-                "User-Agent": "SecurityAuditSuite/1.0"
-            },
         )
 
         # Security Header Analysis
@@ -49,6 +55,15 @@ class ScannerEngine:
         findings = header_analyzer.analyze(
             dict(response.headers)
         )
+
+        # Cookie Analysis
+        cookie_analyzer = CookieAnalyzer()
+
+        cookie_findings = cookie_analyzer.analyze(
+            session.cookies
+        )
+
+        findings.extend(cookie_findings)
 
         return ScanResult(
             target=self.url,
